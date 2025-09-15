@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="RAFFRA.PL - Profesjonalna obsługa nieruchomości. Zarządzanie, konserwacja, przeglądy i modernizacja obiektów mieszkalnych i komercyjnych.">
+    <meta name="keywords" content="obsługa nieruchomości, zarządzanie nieruchomościami, konserwacja, przeglądy budowlane, Poznań">
+    <meta name="author" content="RAFFRA Obsługa Nieruchomości">
+    <meta name="theme-color" content="#000000">
+    <title>RAFFRA.PL - Obsługa Nieruchomości</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" as="script">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <!-- PWA support -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div id="cursor"></div>
+    <div id="cursor-border"></div>
+
+    <div class="menu">
+        <i class="fa-sharp fa-solid fa-bars" data-cursor="pointer"></i>
+        <div class="menu-items">
+            <div class="menu-item" data-cursor="pointer" data-section-id="drony"><a>Bezzałogowe statki powietrzne</a></div>
+            <div class="menu-item" data-cursor="pointer" data-section-id="konserwacja"><a>Konserwacje obiektów mieszkalnych i komercyjnych</a></div>
+            <div class="menu-item" data-cursor="pointer" data-section-id="remonty"><a>Prace remontowe i modernizacyjne</a></div>
+            <div class="menu-item" data-cursor="pointer" data-section-id="przeglady"><a>Przeglądy budowlane</a></div>
+            <div class="menu-item" data-cursor="pointer" data-section-id="przeglady_ppoz"><a>Przeglądy przeciwpożarowe obiektów</a></div>
+            <div class="menu-item" data-cursor="pointer" data-section-id="serwis"><a>Serwis i przeglądy urządzeń technicznych</a></div>
+            <div class="menu-item" data-cursor="pointer" data-section-id="sprzedaz"><a>Sprzedaż, montaż, wymiana urządzeń pomiarowych</a></div>
+            <div class="menu-item" data-cursor="pointer" data-section-id="budynki"><a>Techniczne zarządzanie obiektami mieszkalnymi/komercyjnymi</a></div>
+            <div class="menu-item" data-cursor="pointer" data-section-id="home"><a>O nas</a></div>
+        </div>
+    </div>
+
+    <div class="video-container">
+        <img class="background-video" src="assets/img/DJI_0025.jpg">
+        <div class="overlay"></div>
+        <div class="hero">
+            <div class="container active">
+                <div class="hero-content">
+                    <h1>RAFFRA.PL</h1>
+                    <h2 id="service">OBSŁUGA NIERUCHOMOŚCI</h2>
+                    <p>Firmę RAFFRA Obsługa Nieruchomości tworzy zespół doświadczonych osób, posiadających wieloletni staż pracy w sektorze obsługi administracyjnej i technicznej nieruchomości. Naszym celem jest zapewnienie wsparcia merytorycznego, technicznego i organizacyjnego właścicielem nieruchomości, inwestorom oraz zarządcom i administratorom.</p>
+                </div>
+            </div>      
+        </div>
+    </div>
+    <div class="copyright">
+        <h1>&copy; 2025 RAFFRA.PL</h1>
+    </div>   
+    <div class="madeby">
+        <h1 data-cursor="pointer">Development &amp; Design by Julian Zientkowski</h1>
+    </div>   
+    <div class="socials">
+        <!-- <a href="#" class="social-icon" data-cursor="pointer"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-icon" data-cursor="pointer"><i class="fab fa-instagram"></i></a> -->
+        <div class="contact-info">
+            <div class="contact-item">
+                <a target="_blank" href="https://maps.app.goo.gl/fJu85CWN6gh1g8tPA" data-cursor="pointer"><span>Jeleniogórska 7, 60-179 Poznań</span>
+                <i class="fa fa-location-dot"></i></a>
+            </div>
+            <div class="contact-item">
+                <a target="_blank" href="tel:695600111" data-cursor="pointer"><span>695 600 111</span>
+                <i class="fas fa-phone"></i></a>
+            </div>
+            <div class="contact-item">
+                <a target="_blank" href="mailto:info@raffra.pl" data-cursor="pointer"><span>info@raffra.pl</span>
+                <i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        
+    </div>  
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="scroll.js"></script>
+</body>
+</html>
