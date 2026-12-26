@@ -2,83 +2,281 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>RAFFRA.PL - Obsługa Nieruchomości</title>
     <meta name="description" content="RAFFRA.PL - Profesjonalna obsługa nieruchomości. Zarządzanie, konserwacja, przeglądy i modernizacja obiektów mieszkalnych i komercyjnych.">
-    <meta name="keywords" content="obsługa nieruchomości, zarządzanie nieruchomościami, konserwacja, przeglądy budowlane, Poznań">
     <meta name="author" content="RAFFRA Obsługa Nieruchomości">
     <meta name="theme-color" content="#000000">
-    <title>RAFFRA.PL - Obsługa Nieruchomości</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" as="script">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
-    <!-- PWA support -->
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="canonical" href="https://raffra.pl/">
+    <link rel="preload" href="assets/backgrounds/DJI_0025.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
-    <div id="cursor"></div>
-    <div id="cursor-border"></div>
+    <div id="cursor" aria-hidden="true"></div>
+    <div id="cursor-border" aria-hidden="true"></div>
 
-    <div class="menu">
-        <i class="fa-sharp fa-solid fa-bars" data-cursor="pointer"></i>
-        <div class="menu-items">
-            <div class="menu-item" data-cursor="pointer" data-section-id="drony"><a>Bezzałogowe statki powietrzne</a></div>
-            <div class="menu-item" data-cursor="pointer" data-section-id="konserwacja"><a>Konserwacje obiektów mieszkalnych i komercyjnych</a></div>
-            <div class="menu-item" data-cursor="pointer" data-section-id="remonty"><a>Prace remontowe i modernizacyjne</a></div>
-            <div class="menu-item" data-cursor="pointer" data-section-id="przeglady"><a>Przeglądy budowlane</a></div>
-            <div class="menu-item" data-cursor="pointer" data-section-id="przeglady_ppoz"><a>Przeglądy przeciwpożarowe obiektów</a></div>
-            <div class="menu-item" data-cursor="pointer" data-section-id="serwis"><a>Serwis i przeglądy urządzeń technicznych</a></div>
-            <div class="menu-item" data-cursor="pointer" data-section-id="sprzedaz"><a>Sprzedaż, montaż, wymiana urządzeń pomiarowych</a></div>
-            <div class="menu-item" data-cursor="pointer" data-section-id="budynki"><a>Techniczne zarządzanie obiektami mieszkalnymi/komercyjnymi</a></div>
-            <div class="menu-item" data-cursor="pointer" data-section-id="home"><a>O nas</a></div>
+    <nav class="menu" aria-label="Menu główne">
+        <!-- Icons: Font Awesome Free 6.5.2 (CC BY 4.0), https://fontawesome.com/license/free -->
+        <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-items" data-cursor>
+            <svg class="icon icon-open" viewBox="0 0 448 512" aria-hidden="true"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
+            <svg class="icon icon-close" viewBox="0 0 384 512" aria-hidden="true"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+        </button>
+        <div class="menu-items" id="menu-items">
+            <a class="menu-item" href="#drony" data-cursor>Bezzałogowe statki powietrzne</a>
+            <a class="menu-item" href="#konserwacja" data-cursor>Konserwacje obiektów mieszkalnych i komercyjnych</a>
+            <a class="menu-item" href="#remonty" data-cursor>Prace remontowe i modernizacyjne</a>
+            <a class="menu-item" href="#przeglady" data-cursor>Przeglądy budowlane</a>
+            <a class="menu-item" href="#przeglady_ppoz" data-cursor>Przeglądy przeciwpożarowe obiektów</a>
+            <a class="menu-item" href="#serwis" data-cursor>Serwis i przeglądy urządzeń technicznych</a>
+            <a class="menu-item" href="#sprzedaz" data-cursor>Sprzedaż, montaż, wymiana urządzeń pomiarowych</a>
+            <a class="menu-item" href="#budynki" data-cursor>Techniczne zarządzanie obiektami mieszkalnymi/komercyjnymi</a>
+            <a class="menu-item" href="#home" data-cursor>O nas</a>
         </div>
-    </div>
+    </nav>
 
-    <div class="video-container">
-        <img class="background-video" src="assets/img/DJI_0025.jpg">
+    <div class="stage">
+        <img class="background" src="assets/backgrounds/DJI_0025.webp" alt="">
         <div class="overlay"></div>
-        <div class="hero">
-            <div class="container active">
+        <main class="hero">
+            <!--
+                One <section> per menu entry; js/sections.js shows the one named in the URL hash.
+                Line breaks inside .p-content are rendered (white-space: pre-line), so blank
+                lines there are visible spacing, not just source formatting.
+            -->
+            <section class="container intro" data-section="home">
                 <div class="hero-content">
                     <h1>RAFFRA.PL</h1>
-                    <h2 id="service">OBSŁUGA NIERUCHOMOŚCI</h2>
-                    <p>Firmę RAFFRA Obsługa Nieruchomości tworzy zespół doświadczonych osób, posiadających wieloletni staż pracy w sektorze obsługi administracyjnej i technicznej nieruchomości. Naszym celem jest zapewnienie wsparcia merytorycznego, technicznego i organizacyjnego właścicielem nieruchomości, inwestorom oraz zarządcom i administratorom.</p>
+                    <h2 data-rotator>OBSŁUGA NIERUCHOMOŚCI</h2>
+                    <p>Firmę RAFFRA Obsługa Nieruchomości tworzy zespół doświadczonych osób, posiadających wieloletni staż pracy w sektorze obsługi administracyjnej i technicznej nieruchomości. Naszym celem jest zapewnienie wsparcia merytorycznego, technicznego i organizacyjnego właścicielom nieruchomości, inwestorom oraz zarządcom i administratorom.</p>
                 </div>
-            </div>      
-        </div>
-    </div>
-    <div class="copyright">
-        <h1>&copy; 2025 RAFFRA.PL</h1>
-    </div>   
-    <div class="madeby">
-        <h1 data-cursor="pointer">Development &amp; Design by Julian Zientkowski</h1>
-    </div>   
-    <div class="socials">
-        <!-- <a href="#" class="social-icon" data-cursor="pointer"><i class="fab fa-x-twitter"></i></a>
-        <a href="#" class="social-icon" data-cursor="pointer"><i class="fab fa-instagram"></i></a> -->
-        <div class="contact-info">
-            <div class="contact-item">
-                <a target="_blank" href="https://maps.app.goo.gl/fJu85CWN6gh1g8tPA" data-cursor="pointer"><span>Jeleniogórska 7, 60-179 Poznań</span>
-                <i class="fa fa-location-dot"></i></a>
-            </div>
-            <div class="contact-item">
-                <a target="_blank" href="tel:695600111" data-cursor="pointer"><span>695 600 111</span>
-                <i class="fas fa-phone"></i></a>
-            </div>
-            <div class="contact-item">
-                <a target="_blank" href="mailto:info@raffra.pl" data-cursor="pointer"><span>biuro@raffra.pl</span>
-                <i class="fas fa-envelope"></i></a>
-            </div>
-        </div>
-        
-    </div>  
+            </section>
 
-    <script src="config.js"></script>
-    <script src="script.js"></script>
-    <script src="scroll.js"></script>
+            <section class="container" data-section="drony" data-background="assets/backgrounds/DJI_0019.webp" hidden>
+                <div class="hero-content">
+                    <h1>Bezzałogowe statki powietrzne</h1>
+                    <div class="p-content">
+                        <p>
+                            Jako jedna z nielicznych firm, RAFFRA Obsługa Nieruchomości proponuje klientom kompleksową usługę oceny wizualnej nieruchomości przy wykorzystaniu profesjonalnych urządzeń bezzałogowych (BSP).
+
+                            Wykonanie oblotu budynków, budowli lub obiektów małej architektury pozwala zaoszczędzić czas i pieniądze – zwłaszcza w odniesieniu do wysokich obiektów budowlanych lub położonych w trudno dostępnej lokalizacji.
+
+                            Wstępna ocena wizualna obiektu, przy wykorzystaniu drona, pozwala na wytypowanie punktów newralgicznych, wymagających dokładniejszej oceny i weryfikacji, w aspekcie potencjalnej degradacji, uszkodzeń, bądź wad wykonawczych.
+
+                            Osoby wykonujące obloty posiadają doświadczenie i stosowne uprawnienia, wymagane do wykonywania lotów w kategoriach otwartych A1, A2, A3 oraz w kategorii szczególnej NSTS – 01; NSTS – 02 oraz unijnej kategorii szczególnej STS - 01.
+
+                            Wykonywanie lotów odbywa się każdorazowo na podstawie obowiązujących przepisów i parametrów lotu (w zależności od stref geograficznych), a w przypadku szczególnych uwarunkowań – loty odbywają się na podstawie indywidualnych uzgodnień z Państwową Agencją Żeglugi Powietrznej bądź Urzędem Lotnictwa Cywilnego oraz Siłami Zbrojnymi RP.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container" data-section="konserwacja" data-background="assets/backgrounds/DJI_0027.webp" hidden>
+                <div class="hero-content">
+                    <h1>Konserwacje obiektów mieszkalnych i komercyjnych</h1>
+                    <div class="p-content">
+                        <p>
+                            RAFFRA Obsługa Nieruchomości wykonuje kompleksowe prace konserwacyjne obiektów mieszkalnych i komercyjnych. Naszym celem jest zapewnienie odpowiedniego stanu technicznego nieruchomości oraz zapewnienie bezpieczeństwa użytkowników.
+
+                            <strong>Zakres wykonywanych prac obejmuje m.in.:</strong>
+                        </p>
+                        <ul class="bullet-list">
+                            <li>konserwację elewacji zewnętrznych oraz wewnętrznych</li>
+                            <li>konserwację balkonów i tarasów</li>
+                            <li>konserwację instalacji wewnętrznych (elektrycznych, gazowych, wodociągowych, kanalizacyjnych, centralnego ogrzewania, wentylacyjnych, klimatyzacyjnych)</li>
+                            <li>konserwację wykładzin podłogowych</li>
+                            <li>konserwację stolarki okiennej i drzwiowej</li>
+                            <li>konserwację powierzchni dachowych</li>
+                            <li>konserwację terenów zielonych</li>
+                        </ul>
+                        <p>
+                            Wszystkie prace wykonywane są przez wykwalifikowane zespoły remontowo-budowlane, z zachowaniem obowiązujących przepisów BHP i z użyciem odpowiednich narzędzi oraz materiałów.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container" data-section="remonty" hidden>
+                <div class="hero-content">
+                    <h1>Prace remontowe i modernizacyjne</h1>
+                    <div class="p-content">
+                        <p>
+                            RAFFRA Obsługa Nieruchomości świadczy usługi w zakresie wykonywania prac remontowych i modernizacyjnych obiektów mieszkalnych i komercyjnych.
+
+                            <strong>Zakres świadczonych usług obejmuje m.in.:</strong>
+                        </p>
+                        <ul class="bullet-list">
+                            <li>remonty lokali mieszkalnych i użytkowych</li>
+                            <li>modernizację instalacji wewnętrznych</li>
+                            <li>wymianę wykładzin podłogowych oraz okładzin ściennych</li>
+                            <li>wymianę stolarki okiennej i drzwiowej</li>
+                            <li>remonty łazienek i kuchni</li>
+                            <li>remonty balkonów i tarasów</li>
+                            <li>termomodernizację obiektów</li>
+                        </ul>
+                        <p>
+                            Wszystkie prace wykonywane są zgodnie z obowiązującymi normami i przepisami, z zachowaniem najwyższej jakości wykonania oraz terminowości realizacji zleceń.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container" data-section="przeglady" hidden>
+                <div class="hero-content">
+                    <h1>Przeglądy budowlane</h1>
+                    <div class="p-content">
+                        <p>
+                            RAFFRA Obsługa Nieruchomości wykonuje okresowe przeglądy budowlane obiektów mieszkalnych i komercyjnych, zgodnie z wymogami ustawy Prawo budowlane.
+
+                            <strong>Przeglądy obejmują:</strong>
+                        </p>
+                        <ul class="bullet-list">
+                            <li><strong>przeglądy roczne</strong> - kontrolę stanu technicznego obiektu budowlanego</li>
+                            <li><strong>przeglądy pięcioletnie</strong> - szczegółową kontrolę stanu technicznego</li>
+                            <li>przeglądy okresowe instalacji i urządzeń technicznych</li>
+                            <li>kontrole stanu technicznego obiektów zabytkowych</li>
+                        </ul>
+                        <p>
+                            Po każdym przeglądzie sporządzana jest dokumentacja fotograficzna oraz protokół przeglądu z ewentualnymi zaleceniami do wykonania.
+
+                            Wszystkie przeglądy wykonywane są przez uprawnionych rzeczoznawców budowlanych i inspektorów nadzoru budowlanego.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container" data-section="przeglady_ppoz" hidden>
+                <div class="hero-content">
+                    <h1>Przeglądy przeciwpożarowe obiektów</h1>
+                    <div class="p-content">
+                        <p>
+                            RAFFRA Obsługa Nieruchomości wykonuje przeglądy przeciwpożarowe obiektów budowlanych zgodnie z wymogami przepisów przeciwpożarowych.
+
+                            <strong>Zakres przeglądów obejmuje:</strong>
+                        </p>
+                        <ul class="bullet-list">
+                            <li>kontrolę drożności dróg ewakuacyjnych</li>
+                            <li>sprawdzenie stanu technicznego urządzeń przeciwpożarowych</li>
+                            <li>kontrolę systemu sygnalizacji pożarowej</li>
+                            <li>przegląd instalacji gazowych pod kątem bezpieczeństwa pożarowego</li>
+                            <li>kontrolę magazynowania materiałów łatwopalnych</li>
+                            <li>sprawdzenie oznakowania bezpieczeństwa</li>
+                        </ul>
+                        <p>
+
+                            Po przeprowadzonym przeglądzie sporządzany jest protokół kontroli z ewentualnymi zaleceniami do usunięcia stwierdzonych nieprawidłowości.
+
+                            Przeglądy wykonywane są przez uprawnione osoby posiadające odpowiednie kwalifikacje w dziedzinie ochrony przeciwpożarowej.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container" data-section="serwis" hidden>
+                <div class="hero-content">
+                    <h1>Serwis i przeglądy urządzeń technicznych</h1>
+                    <div class="p-content">
+                        <p>
+                            RAFFRA Obsługa Nieruchomości świadczy usługi serwisowe i wykonuje przeglądy techniczne urządzeń w obiektach mieszkalnych i komercyjnych.
+
+                            <strong>Zakres usług obejmuje:</strong>
+                        </p>
+                        <ul class="bullet-list">
+                            <li>serwis wind i urządzeń dźwigowych</li>
+                            <li>przeglądy i konserwację instalacji wentylacyjnych i klimatyzacyjnych</li>
+                            <li>serwis kotłowni i węzłów cieplnych</li>
+                            <li>przeglądy instalacji gazowych</li>
+                            <li>serwis systemów zabezpieczeń (monitoring, alarmy)</li>
+                            <li>konserwację automatyki budynkowej</li>
+                            <li>przeglądy instalacji elektrycznych</li>
+                        </ul>
+                        <p>
+                            Wszystkie czynności serwisowe wykonywane są zgodnie z instrukcjami producenta oraz obowiązującymi normami technicznymi.
+
+                            Współpracujemy z autoryzowanymi serwisami oraz posiadamy uprawnienia do obsługi większości urządzeń technicznych stosowanych w budownictwie.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container" data-section="sprzedaz" data-background="assets/backgrounds/DJI_0030.webp" hidden>
+                <div class="hero-content">
+                    <h1>Sprzedaż, montaż, wymiana urządzeń pomiarowych</h1>
+                    <div class="p-content">
+                        <p>
+                            RAFFRA Obsługa Nieruchomości oferuje kompleksowe usługi w zakresie sprzedaży, montażu oraz wymiany urządzeń pomiarowych w obiektach mieszkalnych i komercyjnych.
+
+                            <strong>Nasza oferta obejmuje:</strong>
+                        </p>
+                        <ul class="bullet-list">
+                            <li>wodomierze główne i podliczniki</li>
+                            <li>ciepłomierze i podzielniki kosztów ogrzewania</li>
+                            <li>gazomierze domowe i przemysłowe</li>
+                            <li>liczniki energii elektrycznej</li>
+                            <li>urządzenia pomiarowe do systemów klimatyzacji</li>
+                        </ul>
+                        <p>
+                            <strong>Świadczymy również usługi:</strong>
+                        </p>
+                        <ul class="bullet-list">
+                            <li>legalizacji urządzeń pomiarowych</li>
+                            <li>kalibracji i sprawdzeń technicznych</li>
+                            <li>wymiany urządzeń po upływie okresu legalizacji</li>
+                            <li>serwisu pogwarancyjnego</li>
+                        </ul>
+                        <p>
+                            Współpracujemy z renomowanymi producentami urządzeń pomiarowych, co gwarantuje wysoką jakość oferowanych produktów i usług.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container" data-section="budynki" hidden>
+                <div class="hero-content">
+                    <h1>Techniczne zarządzanie obiektami mieszkalnymi/komercyjnymi</h1>
+                    <div class="p-content">
+                        <p>
+                            RAFFRA Obsługa Nieruchomości oferuje kompleksowe usługi technicznego zarządzania obiektami mieszkalnymi i komercyjnymi.
+
+                            <strong>Nasza oferta obejmuje:</strong>
+                        </p>
+                        <ul class="bullet-list">
+                            <li>zarządzanie techniczne wspólnotami mieszkaniowymi</li>
+                            <li>administrowanie obiektami komercyjnymi</li>
+                            <li>nadzór nad eksploatacją instalacji technicznych</li>
+                            <li>koordynację prac remontowych i konserwacyjnych</li>
+                            <li>zarządzanie umowami serwisowymi</li>
+                            <li>kontrolę kosztów eksploatacji</li>
+                            <li>prowadzenie dokumentacji technicznej obiektów</li>
+                        </ul>
+                        <p>
+                            <strong>Dodatkowo zapewniamy:</strong>
+                        </p>
+                        <ul class="bullet-list">
+                            <li>całodobowy serwis awaryjny</li>
+                            <li>monitoring zużycia mediów</li>
+                            <li>optymalizację kosztów eksploatacji</li>
+                            <li>doradztwo w zakresie modernizacji obiektów</li>
+                        </ul>
+                        <p>
+                            Nasze doświadczenie oraz wykwalifikowany zespół gwarantują profesjonalną obsługę powierzonych nam obiektów.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="copyright intro">&copy; 2026 RAFFRA.PL</div>
+    <div class="madeby intro" data-cursor>Development &amp; Design by Julian Zientkowski</div>
+
+    <address class="contact-info">
+        <a class="contact-item" href="https://maps.app.goo.gl/fJu85CWN6gh1g8tPA" target="_blank" rel="noopener" data-cursor><span>Jeleniogórska 7, 60-179 Poznań</span> <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg></a>
+        <a class="contact-item" href="tel:+48695600111" data-cursor><span>695 600 111</span> <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg></a>
+        <a class="contact-item" href="mailto:biuro@raffra.pl" data-cursor><span>biuro@raffra.pl</span> <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg></a>
+    </address>
 </body>
 </html>

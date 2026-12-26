@@ -1,0 +1,575 @@
+:root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The native cursor is replaced by #cursor / #cursor-border on larger screens. */
+@media (width > 768px) {
+    * {
+        cursor: none;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+.icon {
+    height: 1em;
+    fill: currentColor;
+    vertical-align: -0.125em;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* --- Intro animation ------------------------------------------------------ */
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        translate: -100px;
+    }
+}
+
+.copyright.intro,
+.madeby.intro,
+.container.intro :is(h1, h2, p) {
+    animation: slide-in 0.75s var(--ease-out-expo);
+}
+
+/* --- Custom cursor -------------------------------------------------------- */
+
+#cursor,
+#cursor-border {
+    position: fixed;
+    border-radius: 50%;
+    color: #fff;
+    pointer-events: none;
+    z-index: 9999;
+
+    @media (width <= 768px) {
+        display: none;
+    }
+
+    :root:is([data-menu="opening"], [data-menu="open"], [data-menu="closing"]) & {
+        color: #000;
+    }
+}
+
+#cursor {
+    top: -5px;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    background-color: currentColor;
+}
+
+#cursor-border {
+    --size: 50px;
+    top: calc(var(--size) / -2);
+    left: calc(var(--size) / -2);
+    width: var(--size);
+    height: var(--size);
+    box-shadow: 0 0 0 1px currentColor;
+    transition: 0.15s ease-out;
+    transition-property: top, left, width, height, background-color, box-shadow;
+
+    &.hovering {
+        --size: 30px;
+        background-color: color-mix(in srgb, currentColor 60%, transparent);
+    }
+}
+
+/* --- Background and hero -------------------------------------------------- */
+
+.stage,
+.overlay,
+.hero {
+    position: absolute;
+    inset: 0;
+}
+
+.stage {
+    position: fixed;
+    overflow: hidden;
+}
+
+.background {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+}
+
+.overlay {
+    background-color: rgb(0 0 0 / 0.75);
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    margin-left: 6.2rem;
+    margin-bottom: -1.4rem;
+
+    @media (width <= 1300px) {
+        margin-left: 3.2rem;
+        margin-top: 6rem;
+    }
+
+    @media (width <= 768px) {
+        box-sizing: border-box;
+        width: calc(100vw - 3rem);
+        margin-right: 1.5rem;
+        margin-bottom: 0;
+    }
+
+    @media (width < 750px) {
+        width: calc(100vw - 2rem);
+        margin: 2rem 1rem 0;
+    }
+
+    @media (height <= 700px) {
+        margin-left: 1.2rem;
+        margin-bottom: -1.4rem;
+    }
+}
+
+.hero-content {
+    max-width: 1000px;
+
+    @media (width <= 768px) {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: calc(100vw - 3rem);
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+
+        * {
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 3.4rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+
+        @media (width <= 1300px) {
+            font-size: 5.4rem;
+        }
+
+        @media (width <= 768px) {
+            line-height: 1.3;
+            letter-spacing: -0.2px;
+        }
+
+        @media (width < 750px) {
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        @media (width <= 480px) {
+            font-size: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: 0;
+        }
+
+        @media (width < 750px) and (height > 700px) {
+            margin-top: 0.5rem;
+            font-size: 1.5rem;
+            line-height: 1.3;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    h2 {
+        margin: 0.5rem 0 1rem;
+        font-size: 2.4rem;
+        font-weight: 400;
+        letter-spacing: -0.3px;
+
+        @media (750px <= width <= 1300px) {
+            margin: 0;
+        }
+    }
+
+    p {
+        margin-top: 1rem;
+        font-size: 1.2em;
+        font-weight: 300;
+        line-height: 1.7;
+        letter-spacing: 0.2px;
+
+        @media (750px <= width <= 1300px) {
+            font-size: 1.4em;
+        }
+    }
+}
+
+/* --- Section text --------------------------------------------------------- */
+
+.p-content {
+    max-height: 500px;
+    padding-right: 1rem;
+    overflow-y: scroll;
+    text-align: justify;
+    white-space: pre-line;
+
+    &::-webkit-scrollbar {
+        width: 8px;
+        background-color: rgb(255 255 255 / 0.1);
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: #000;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: rgb(255 255 255 / 0.6);
+        border-radius: 4px;
+    }
+
+    p {
+        margin-bottom: 1.5rem;
+        line-height: 1.8;
+    }
+
+    strong {
+        color: rgb(255 255 255 / 0.95);
+        font-weight: 500;
+        letter-spacing: 0.3px;
+    }
+
+    @media (width < 750px) and (height > 700px) {
+        width: 100%;
+        max-height: 60vh;
+        margin-top: 1rem;
+        overflow-x: hidden;
+        font-size: 0.9rem;
+        line-height: 1.5;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+}
+
+.bullet-list {
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+    list-style: none;
+
+    p + & {
+        margin-top: 1rem;
+    }
+
+    & + p {
+        margin-top: 1.5rem;
+    }
+
+    li {
+        position: relative;
+        margin-bottom: 0.8rem;
+        padding-left: 1.2rem;
+
+        &::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: rgb(255 255 255 / 0.8);
+            font-weight: bold;
+        }
+    }
+
+    @media (width < 750px) and (height > 700px) {
+        margin-block: 1rem;
+        padding-left: 1rem;
+
+        li {
+            margin-bottom: 0.6rem;
+            padding-left: 1rem;
+            font-size: 0.9rem;
+        }
+    }
+}
+
+/* --- Corner labels -------------------------------------------------------- */
+
+.copyright,
+.madeby {
+    position: absolute;
+    left: 3.2rem;
+    letter-spacing: -0.5px;
+    z-index: 999;
+    transition: color 0.3s ease-in-out;
+
+    @media (width <= 768px) {
+        line-height: 1.3;
+        letter-spacing: -0.2px;
+    }
+
+    @media (width <= 480px) {
+        line-height: 1.2;
+        letter-spacing: 0;
+    }
+}
+
+.copyright {
+    top: 3.2rem;
+    font-size: 2.04rem;
+    font-weight: 700;
+
+    :root:not([data-menu="closed"]) & {
+        color: #000;
+    }
+
+    /* Sits on the white menu bar. */
+    @media (width <= 1300px) {
+        top: 1rem;
+        left: 1rem;
+        color: #000;
+        font-size: 1.7rem;
+    }
+}
+
+.madeby {
+    bottom: 3.2rem;
+    font-weight: 200;
+
+    @media (width > 768px) {
+        :root:is([data-menu="opening"], [data-menu="open"]) & {
+            color: #000;
+        }
+    }
+
+    @media (width <= 1300px) {
+        font-size: 1.5rem;
+    }
+
+    @media (width < 750px) {
+        bottom: 1.5rem;
+        left: 1rem;
+        font-size: 0.8rem;
+    }
+
+    @media (height <= 700px) {
+        display: none;
+    }
+}
+
+/* --- Menu ----------------------------------------------------------------- *
+ * js/menu.js drives <html data-menu="closed | opening | open | closing">.
+ */
+
+.menu {
+    position: fixed;
+    top: 1.7rem;
+    right: 1.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    background-color: #fff;
+    color: #000;
+    z-index: 990;
+    transition: all 0.5s ease;
+
+    @media (width <= 1300px) {
+        top: 0;
+        right: 0;
+        width: 100vw;
+    }
+
+    :root:is([data-menu="opening"], [data-menu="open"], [data-menu="closing"]) & {
+        top: 0;
+        right: 0;
+        width: 100vw;
+        height: 100vh;
+    }
+}
+
+.menu-toggle {
+    position: fixed;
+    top: 1.8rem;
+    right: 1.75rem;
+    padding: 1.25rem 1.3rem 1.25rem 1.25rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 2.1rem;
+    line-height: 1;
+    z-index: 999;
+    transition: transform 0.32s ease;
+
+    @media (width <= 1300px) {
+        top: 0.6rem;
+        right: 1.26rem;
+        padding: 0.5rem 0.55rem;
+    }
+
+    @media (width < 750px) {
+        font-size: 1.8rem;
+    }
+
+    .icon {
+        display: block;
+    }
+
+    .icon-close {
+        display: none;
+    }
+
+    :root:is([data-menu="opening"], [data-menu="open"], [data-menu="closing"]) & {
+        transform: rotate(180deg);
+
+        .icon-open {
+            display: none;
+        }
+
+        .icon-close {
+            display: block;
+        }
+    }
+}
+
+.menu-items {
+    display: none;
+    max-width: 49rem;
+    margin-bottom: 0.2rem;
+    font-size: 1.75rem;
+    letter-spacing: 0.2px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-300px);
+    z-index: 999;
+
+    @media (width <= 1300px) {
+        font-size: 1.55rem;
+    }
+
+    @media (width < 750px) {
+        max-width: 90vw;
+        padding-left: 1rem;
+        font-size: 1rem;
+        line-height: 1.3;
+        text-align: left;
+    }
+
+    :root:is([data-menu="opening"], [data-menu="open"], [data-menu="closing"]) & {
+        display: block;
+    }
+
+    :root[data-menu="open"] & {
+        opacity: 1;
+        transform: translateY(0);
+        transition: all 0.5s ease;
+    }
+
+    :root[data-menu="closing"] & {
+        transform: translateY(-600px);
+        transition: all 0.25s ease;
+    }
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.25s ease-in-out;
+
+    &:hover {
+        scale: 1.05;
+    }
+
+    @media (width < 750px) {
+        justify-content: flex-start;
+        min-height: 48px;
+        padding: 0.4rem 1rem;
+    }
+}
+
+/* --- Contact details ------------------------------------------------------ */
+
+.contact-info {
+    position: fixed;
+    right: 1.7rem;
+    bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    font-size: 1.1rem;
+    font-style: normal;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    z-index: 9998;
+
+    @media (750px <= width <= 1300px) {
+        display: none;
+    }
+
+    /* On phones the contact details are only shown inside the open menu. */
+    @media (width < 750px) {
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.5s ease;
+
+        :root:is([data-menu="opening"], [data-menu="open"], [data-menu="closing"]) & {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+
+.contact-item {
+    color: #fff;
+    text-align: right;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: translateX(-3px);
+    }
+
+    .icon {
+        margin: 0 0.3px 0 0.65rem;
+        font-size: 1.2rem;
+    }
+
+    :root:is([data-menu="opening"], [data-menu="open"]) & {
+        color: #000;
+    }
+
+    @media (width < 750px) {
+        color: #000;
+    }
+}
+
+/* --- Reduced motion ------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
